@@ -39,8 +39,13 @@ def extract_usernames(text):
     A username starts with @ and contains only letters and digits after it.
     Do not include duplicates. The paper does not require case normalization.
     """
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement extract_usernames")
+    usernames =[]
+    for sentence in text.split('.'):
+        names = re.findall(r'@([A-Za-z0-9]+)', sentence) # trong số các sentence thì lọc ra các names
+        if names not in usernames:
+            usernames.extend(names)
+    return list(set(usernames))  # Preserve order and remove duplicates
+
 
 
 def is_spam(text):
@@ -49,8 +54,16 @@ def is_spam(text):
     Ignore case and punctuation. Words are separated by spaces in the prompt.
     Hint: tokenize_words(text) gives the word tokens; compare them case-insensitively.
     """
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement is_spam")
+    words = []
+    sentences = sent_tokenize(text)
+    for sentence in sentences:
+        word = re.findall(r'\b\w+\b', sentence.lower())
+        words.extend(word)
+    for word in words:
+        if words.count(word) > 3:
+            return True
+    return False
+            
 
 
 def extract_keywords(text):
@@ -59,8 +72,15 @@ def extract_keywords(text):
     Preserve the remaining words' original order. Use the STOPWORDS set above.
     Hint: tokenize_words(text) gives the word tokens; lowercase before filtering.
     """
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement extract_keywords")
+    trash=[]
+    sentences = sent_tokenize(text)
+    for sentence in sentences:
+        words = re.findall(r'\b\w+\b', sentence.lower())
+        for word in words:
+            if word not in STOPWORDS:
+                trash.append(word)
+    return trash
+        
 
 
 def run_examples():
