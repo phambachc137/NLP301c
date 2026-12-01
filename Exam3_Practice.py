@@ -12,26 +12,65 @@ from nltk.tokenize import sent_tokenize, word_tokenize
 
 def clean_system_log(text):
     """Q1: Remove every digit and normalize spaces in a system log message."""
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement clean_system_log")
+    # Remove all digits
+    for char in text:
+        if char.isdigit():
+            text = text.replace(char, "")
+    return text
+
+    # Normalize spaces
+    
+            
 
 
 def count_unique_bigrams(text):
     """Q2: Return the number of unique adjacent two-word sequences."""
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement count_unique_bigrams")
+    words = word_tokenize(text)
+    biggrams = set()
+    for i in  range(len(words) - 1):
+        bigram = (words[i], words[i + 1])
+        biggrams.add(bigram)
+    return len(biggrams)
 
 
 def extract_forum_tags(text):
     """Q3: Return valid $tags in order; each tag has letters only after '$'."""
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement extract_forum_tags")
+    tags = []
+
+    for part in text.split("$")[1:]:
+        tag = ""
+
+        for char in part:
+            if not char.isalpha():
+                break
+            tag += char
+
+        # Bỏ qua nếu sau tag còn số hoặc dấu _
+        if tag and (
+            len(tag) == len(part)
+            or (not part[len(tag)].isalnum() and part[len(tag)] != "_")
+        ):
+            tags.append("$" + tag)
+    return tags
+
+        
+
 
 
 def same_word_frequency(text1, text2):
     """Q4: Compare two texts by word frequencies, ignoring case and punctuation."""
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement same_word_frequency")
+    text1 = word_tokenize(text1.lower())
+    text2 = word_tokenize(text2.lower())
+    a =[text1]
+    for word in text2:
+        if word not in text1:
+            return False
+    for word in text1:
+        if word not in text2:
+            return False
+    return True
+
+
 
 
 def run_examples():
