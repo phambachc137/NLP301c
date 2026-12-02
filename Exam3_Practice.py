@@ -68,7 +68,6 @@ def same_word_frequency(text1, text2):
     for word in text1:
         if word not in text2:
             return False
-    return True
 
 
 
