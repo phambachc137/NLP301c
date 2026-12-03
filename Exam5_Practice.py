@@ -5,10 +5,17 @@ Implement the four functions, then choose 5 to compare with the examples.
 This practice file uses only Python's standard library.
 """
 
+import re
+
 def count_word_frequency(text):
     """Q1: Count words without regard to case; return keys alphabetically."""
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement count_word_frequency")
+    words = re.findall(r"[^\W_]+", text.casefold())
+    counts = {}
+
+    for word in words:
+        counts[word] = counts.get(word, 0) + 1
+
+    return dict(sorted(counts.items()))
 
 
 def extract_unique_long_words(text):
