@@ -8,7 +8,7 @@ you can implement it yourself. Option 5 runs the examples after you code them.
 
 import re
 import nltk
-from nltk.tokenize import sent_tokenize
+from nltk.tokenize import sent_tokenize, word_tokenize
 
 POSITIVE_WORDS = ["good", "great", "excellent", "amazing", "fantastic"]
 
@@ -21,8 +21,11 @@ def extract_emails(text):
     - At least one '.' appears after '@'.
     - Keep the order in which addresses occur.
     """
-    email_pattern = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
-    return re.findall(email_pattern, text)
+    emails = []
+    for word in text.split():
+        if "@" in word and '.' in word.split('@')[-1]:
+            emails.append(word)
+    return emails
 
 def extract_positive_words(text):
     """Q2: Return unique positive words found in a movie review.
@@ -30,15 +33,14 @@ def extract_positive_words(text):
     Ignore case, do not return duplicates, and preserve first appearance order.
     Use the POSITIVE_WORDS list above.
     """
-    sentences = sent_tokenize(text)
-    positive_words_found = []
-    for sentence in sentences:
-        words = re.findall(r'\b\w+\b', sentence.lower())
-        for word in words:
-            if word in POSITIVE_WORDS:
-                positive_words_found.append(word)
-    unique_positive_words = list(dict.fromkeys(positive_words_found))  # Preserve order and remove duplicates
-    return unique_positive_words
+    unique_words = []
+    words = word_tokenize(text)
+    for word in words:
+        if word.lower() in POSITIVE_WORDS and word.lower() not in unique_words:
+            unique_words.append(word.lower())
+    return unique_words
+
+
 
 
 def extract_capitalized_words(text):
