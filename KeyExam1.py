@@ -49,13 +49,13 @@ def extract_capitalized_words(text):
     A word starts with an uppercase letter; all remaining characters must be
     letters. Preserve the order of appearance.
     """
-    capitalized_words = []
-    sentences = sent_tokenize(text)
-    for sentence in sentences:
-        words =re.findall(r'\b[A-Z][a-zA-Z]*\b', sentence)
-        capitalized_words.extend(words)
-        return capitalized_words
-    raise NotImplementedError("Implement extract_capitalized_words")
+    text = word_tokenize(text)
+    unique_word =[]
+    for word in text:
+        if word[0].isupper():
+            unique_word.append(word)
+    return unique_word
+
 
 
 def has_repeated_question(text):

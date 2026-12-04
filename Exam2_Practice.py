@@ -26,8 +26,12 @@ def count_word_frequency(text):
 
 def extract_usernames(text):
     """Q2: Return distinct usernames without @, in first-appearance order."""
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement extract_usernames")
+    usernames =[]
+    for sentence in text.split('.'):
+        names = re.findall(r'@([A-Za-z0-9]+)', sentence) # trong số các sentence thì lọc ra các names
+        if names not in usernames:
+            usernames.extend(names)
+    return list(set(usernames))
 
 
 def is_spam(text):

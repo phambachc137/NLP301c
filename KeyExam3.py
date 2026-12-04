@@ -61,7 +61,6 @@ def same_word_frequency(text1, text2):
     """Q4: Compare two texts by word frequencies, ignoring case and punctuation."""
     text1 = word_tokenize(text1.lower())
     text2 = word_tokenize(text2.lower())
-    a =[text1]
     for word in text2:
         if word not in text1:
             return False

@@ -25,8 +25,13 @@ def extract_unique_long_words(text):
 
     Compare words without regard to case and return them in lowercase.
     """
-    # TODO: Write your code here.
-    raise NotImplementedError("Implement extract_unique_long_words")
+    text = word_tokenize(text)
+    long_word=[]
+    for word in text:
+        if len(word)>5 and word not in long_word:
+            long_word.append(word)
+    return long_word
+
 
 
 def extract_alphanumeric_words_with_digits(text):

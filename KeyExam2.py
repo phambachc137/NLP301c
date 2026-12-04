@@ -20,17 +20,18 @@ def count_word_frequency(text):
     Return a dictionary whose lowercase word keys are sorted alphabetically.
     Hint: tokenize_words(text) gives words without punctuation; lowercase them.
     """
-    words=[]
-    sentences = sent_tokenize(text)
-    for sentence in sentences:
-        word = re.findall(r'\b\w+\b', sentence.lower())
-        words.extend(word)
-    counted_words = {}
-    for word in words:
-        if word in words:
-            counted_words[word] = counted_words.get(word, 0) + 1
-    return counted_words
-
+    text =word_tokenize(text)
+    count_word ={}
+    for word in text:
+        word = word.lower()
+        word = word.strip('!,.')
+        if word =='':
+            continue
+        if word in count_word:
+            count_word[word] +=1
+        else:
+            count_word[word] =1
+    return dict(sorted(count_word.items()))
 
 
 def extract_usernames(text):
@@ -39,13 +40,13 @@ def extract_usernames(text):
     A username starts with @ and contains only letters and digits after it.
     Do not include duplicates. The paper does not require case normalization.
     """
-    usernames =[]
-    for sentence in text.split('.'):
-        names = re.findall(r'@([A-Za-z0-9]+)', sentence) # trong số các sentence thì lọc ra các names
-        if names not in usernames:
-            usernames.extend(names)
-    return list(set(usernames))  # Preserve order and remove duplicates
 
+    usernames =[]
+    text = re.findall(r'@[A-Za-z0-9]+', text)
+    for word in text: 
+        if word[0] =='@' and word[1:] not in usernames:
+            usernames.append(word[1:])
+    return usernames
 
 
 def is_spam(text):
@@ -55,9 +56,9 @@ def is_spam(text):
     Hint: tokenize_words(text) gives the word tokens; compare them case-insensitively.
     """
     words = []
-    sentences = sent_tokenize(text)
-    for sentence in sentences:
-        word = re.findall(r'\b\w+\b', sentence.lower())
+    text = word_tokenize(text)
+    for word in text:
+        word = re.findall(r'[a-zA-Z0-9]+', word.lower())
         words.extend(word)
     for word in words:
         if words.count(word) > 3:
@@ -73,9 +74,9 @@ def extract_keywords(text):
     Hint: tokenize_words(text) gives the word tokens; lowercase before filtering.
     """
     trash=[]
-    sentences = sent_tokenize(text)
-    for sentence in sentences:
-        words = re.findall(r'\b\w+\b', sentence.lower())
+    text = sent_tokenize(text)
+    for words in text:
+        words = re.findall(r'[a-zA-Z0-9]+', words.lower())
         for word in words:
             if word not in STOPWORDS:
                 trash.append(word)
